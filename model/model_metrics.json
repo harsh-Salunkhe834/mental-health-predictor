@@ -1,0 +1,75 @@
+{
+    "best_model_name": "Ridge Linear Regression",
+    "metrics": {
+        "r2_score": 0.9537,
+        "mae": 2.7096,
+        "rmse": 3.3815
+    },
+    "all_models_evaluated": {
+        "Gradient Boosting Regressor": {
+            "r2_score": 0.9406,
+            "mae": 3.0189,
+            "rmse": 3.83
+        },
+        "Random Forest Regressor": {
+            "r2_score": 0.8823,
+            "mae": 4.2938,
+            "rmse": 5.3932
+        },
+        "Ridge Linear Regression": {
+            "r2_score": 0.9537,
+            "mae": 2.7096,
+            "rmse": 3.3815
+        }
+    },
+    "feature_names": [
+        "age",
+        "sleep_hours",
+        "work_study_hours",
+        "physical_activity_hr_wk",
+        "screen_time_hr_day",
+        "social_interaction_rating",
+        "work_life_balance_rating",
+        "stress_level",
+        "mindfulness_min_day",
+        "caffeine_intake_cups",
+        "diet_quality_score",
+        "gender_Male",
+        "gender_Non-Binary/Other",
+        "support_system_available_Yes"
+    ],
+    "numeric_features": [
+        "age",
+        "sleep_hours",
+        "work_study_hours",
+        "physical_activity_hr_wk",
+        "screen_time_hr_day",
+        "social_interaction_rating",
+        "work_life_balance_rating",
+        "stress_level",
+        "mindfulness_min_day",
+        "caffeine_intake_cups",
+        "diet_quality_score"
+    ],
+    "categorical_features": [
+        "gender",
+        "support_system_available"
+    ],
+    "feature_importances": {
+        "support_system_available_Yes": 9.6322,
+        "stress_level": 8.1207,
+        "sleep_hours": 5.833,
+        "work_life_balance_rating": 4.4429,
+        "social_interaction_rating": 2.8069,
+        "screen_time_hr_day": 2.6436,
+        "diet_quality_score": 2.2164,
+        "mindfulness_min_day": 2.1403,
+        "physical_activity_hr_wk": 2.1028,
+        "caffeine_intake_cups": 1.0324,
+        "gender_Male": 0.2017,
+        "age": 0.0562,
+        "gender_Non-Binary/Other": 0.0395,
+        "work_study_hours": 0.0278
+    },
+    "dataset_sample_size": 3000
+}

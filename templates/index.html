@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindScore ML - Human Mental Health Score Prediction</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>MindScore <span>ML</span></h1>
+                    <p>AI-Powered Mental Well-being Prediction & Analytics</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="#assessment-section" class="nav-link"><i class="fa-solid fa-calculator"></i> Assessment</a>
+                <a href="#eda-section" class="nav-link"><i class="fa-solid fa-chart-pie"></i> ML Visualizations</a>
+                <a href="/docs" target="_blank" class="nav-btn"><i class="fa-solid fa-code"></i> FastAPI Docs</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Hero Section & Preset Selector -->
+        <section class="hero-section">
+            <div class="hero-badge">
+                <i class="fa-solid fa-sparkles"></i> Scikit-Learn • NumPy • Pandas • Matplotlib • FastAPI
+            </div>
+            <h2 class="hero-title">Predict & Analyze Psychological Well-being</h2>
+            <p class="hero-subtitle">
+                Evaluate lifestyle factors, sleep architecture, occupational stress, and mindfulness metrics to calculate a personalized mental health score and tailored recommendations.
+            </p>
+
+            <!-- Quick Profile Presets -->
+            <div class="presets-container">
+                <span class="preset-label"><i class="fa-solid fa-bolt"></i> Quick-Load Profiles:</span>
+                <div class="preset-buttons" id="preset-buttons-container">
+                    <button type="button" class="preset-btn" onclick="loadPreset('overworked_tech')">
+                        <i class="fa-solid fa-laptop-code"></i> Overworked Dev
+                    </button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('balanced_lifestyle')">
+                        <i class="fa-solid fa-spa"></i> Balanced Lifestyle
+                    </button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('stressed_student')">
+                        <i class="fa-solid fa-graduation-cap"></i> Stressed Student
+                    </button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('corporate_manager')">
+                        <i class="fa-solid fa-user-tie"></i> Corporate Manager
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prediction & Dashboard Grid -->
+        <div class="dashboard-grid" id="assessment-section">
+            
+            <!-- Left: Assessment Form -->
+            <div class="card form-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-sliders"></i>
+                        <h3>Health & Lifestyle Assessment</h3>
+                    </div>
+                    <button type="button" class="btn-text" id="reset-btn" onclick="resetForm()">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+
+                <form id="prediction-form">
+                    <!-- Demographic Group -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-user"></i> Demographics
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="age">Age: <span class="val-display" id="age_val">28</span> yrs</label>
+                            <input type="range" id="age" name="age" min="18" max="75" value="28" class="custom-slider">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" class="custom-select">
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Non-Binary/Other">Non-Binary / Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sleep & Rest Group -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-moon"></i> Sleep & Screen Habits
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="sleep_hours">Sleep: <span class="val-display" id="sleep_hours_val">7.0</span> hrs/night</label>
+                            <input type="range" id="sleep_hours" name="sleep_hours" min="3.0" max="12.0" step="0.5" value="7.0" class="custom-slider">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="screen_time_hr_day">Screen Time: <span class="val-display" id="screen_time_hr_day_val">4.5</span> hrs/day</label>
+                            <input type="range" id="screen_time_hr_day" name="screen_time_hr_day" min="0.5" max="14.0" step="0.5" value="4.5" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <!-- Work & Stress Group -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-briefcase"></i> Work & Occupational Stress
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="work_study_hours">Work/Study: <span class="val-display" id="work_study_hours_val">8.0</span> hrs/day</label>
+                            <input type="range" id="work_study_hours" name="work_study_hours" min="2.0" max="15.0" step="0.5" value="8.0" class="custom-slider">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="work_life_balance_rating">Work-Life Balance: <span class="val-display" id="work_life_balance_rating_val">6</span> / 10</label>
+                            <input type="range" id="work_life_balance_rating" name="work_life_balance_rating" min="1" max="10" value="6" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-12">
+                            <label for="stress_level">Self-Perceived Stress Level: <span class="val-display" id="stress_level_val">5</span> / 10</label>
+                            <input type="range" id="stress_level" name="stress_level" min="1" max="10" value="5" class="custom-slider accent-orange">
+                        </div>
+                    </div>
+
+                    <!-- Physical & Mindful Health -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-heart-pulse"></i> Wellness & Physical Habits
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="physical_activity_hr_wk">Exercise: <span class="val-display" id="physical_activity_hr_wk_val">3.0</span> hrs/wk</label>
+                            <input type="range" id="physical_activity_hr_wk" name="physical_activity_hr_wk" min="0.0" max="15.0" step="0.5" value="3.0" class="custom-slider">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="mindfulness_min_day">Mindfulness: <span class="val-display" id="mindfulness_min_day_val">10</span> min/day</label>
+                            <input type="range" id="mindfulness_min_day" name="mindfulness_min_day" min="0" max="60" step="5" value="10" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="caffeine_intake_cups">Caffeine: <span class="val-display" id="caffeine_intake_cups_val">2</span> cups/day</label>
+                            <input type="range" id="caffeine_intake_cups" name="caffeine_intake_cups" min="0" max="8" value="2" class="custom-slider">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="diet_quality_score">Diet Quality: <span class="val-display" id="diet_quality_score_val">3</span> / 5</label>
+                            <input type="range" id="diet_quality_score" name="diet_quality_score" min="1" max="5" value="3" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <!-- Social & Support Group -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-users"></i> Social Scaffolding
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="social_interaction_rating">Social Satisfaction: <span class="val-display" id="social_interaction_rating_val">3</span> / 5</label>
+                            <input type="range" id="social_interaction_rating" name="social_interaction_rating" min="1" max="5" value="3" class="custom-slider">
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="support_system_available">Support System Available?</label>
+                            <select id="support_system_available" name="support_system_available" class="custom-select">
+                                <option value="Yes">Yes (Friends / Family / Peers)</option>
+                                <option value="No">No (Limited or None)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Predict Action Button -->
+                    <button type="submit" class="submit-btn" id="calculate-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Mental Health Score
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Results & Insights Dashboard -->
+            <div class="card result-card" id="results-panel">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h3>Prediction & Diagnostic Report</h3>
+                    </div>
+                    <span class="live-pill"><i class="fa-solid fa-circle"></i> Live Model Output</span>
+                </div>
+
+                <div class="result-body">
+                    <!-- Circular Score Gauge -->
+                    <div class="score-display-container">
+                        <div class="gauge-wrapper">
+                            <svg class="score-gauge" viewBox="0 0 200 200">
+                                <circle class="gauge-bg" cx="100" cy="100" r="85" />
+                                <circle class="gauge-progress" id="gauge-circle" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="534" />
+                            </svg>
+                            <div class="gauge-inner">
+                                <span class="score-number" id="result-score">--</span>
+                                <span class="score-max">/ 100</span>
+                            </div>
+                        </div>
+                        <div class="score-summary">
+                            <span class="badge" id="result-badge">Ready to Assess</span>
+                            <h4 class="category-title" id="result-category">Click "Predict" to evaluate</h4>
+                            <p class="category-desc" id="result-summary">
+                                Adjust the parameters on the left or choose a quick preset profile to predict mental health well-being and review insights.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Key Positive / Risk Factors -->
+                    <div class="factors-grid">
+                        <div class="factor-box positive-box">
+                            <div class="factor-title">
+                                <i class="fa-solid fa-circle-check"></i> Protective Factors
+                            </div>
+                            <ul id="positive-factors-list" class="factor-list">
+                                <li>Submit assessment to see strengths</li>
+                            </ul>
+                        </div>
+                        <div class="factor-box risk-box">
+                            <div class="factor-title">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Strain & Risk Indicators
+                            </div>
+                            <ul id="risk-factors-list" class="factor-list">
+                                <li>Submit assessment to see vulnerabilities</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations List -->
+                    <div class="recommendations-container">
+                        <div class="section-heading">
+                            <i class="fa-solid fa-compass"></i>
+                            <h4>Targeted Recommendations</h4>
+                        </div>
+                        <div id="recommendations-list" class="recommendations-list">
+                            <div class="rec-item default-rec">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <div>
+                                    <h5>Personalized Action Plan</h5>
+                                    <p>Actionable clinical and lifestyle steps tailored to your sleep, workload, and stress profile will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- EDA & Matplotlib Analytics Section -->
+        <section class="eda-section" id="eda-section">
+            <div class="section-header">
+                <div>
+                    <span class="sub-badge"><i class="fa-solid fa-chart-line"></i> Machine Learning Analytics</span>
+                    <h3 class="section-title">Exploratory Data Analysis & Model Insights</h3>
+                    <p class="section-subtitle">Visualized using Matplotlib, Seaborn, and Pandas on survey distribution data.</p>
+                </div>
+                <div class="model-meta-card" id="model-meta-box">
+                    <span class="meta-title">Active Model</span>
+                    <span class="meta-name" id="best-model-name">Gradient Boosting Regressor</span>
+                    <span class="meta-stat">R² Score: <b id="model-r2">--</b> | RMSE: <b id="model-rmse">--</b></span>
+                </div>
+            </div>
+
+            <!-- Plots Grid -->
+            <div class="plots-grid">
+                <div class="plot-card" onclick="openModal('/static/plots/correlation_heatmap.png', 'Lifestyle Correlation Matrix')">
+                    <div class="plot-img-wrapper">
+                        <img src="/static/plots/correlation_heatmap.png" alt="Correlation Matrix" class="plot-img" onerror="this.src='https://via.placeholder.com/600x400?text=Plot+Generating...'">
+                    </div>
+                    <div class="plot-info">
+                        <h4><i class="fa-solid fa-table-cells"></i> Lifestyle Correlation Matrix</h4>
+                        <p>Heatmap demonstrating how sleep, stress, and workload correlate with mental health.</p>
+                    </div>
+                </div>
+
+                <div class="plot-card" onclick="openModal('/static/plots/feature_importance.png', 'Top Feature Importances')">
+                    <div class="plot-img-wrapper">
+                        <img src="/static/plots/feature_importance.png" alt="Feature Importance" class="plot-img" onerror="this.src='https://via.placeholder.com/600x400?text=Plot+Generating...'">
+                    </div>
+                    <div class="plot-info">
+                        <h4><i class="fa-solid fa-ranking-star"></i> Feature Importance Ranking</h4>
+                        <p>Identifies the strongest predictors driving the machine learning model's output.</p>
+                    </div>
+                </div>
+
+                <div class="plot-card" onclick="openModal('/static/plots/sleep_vs_stress.png', 'Sleep vs. Stress Interaction')">
+                    <div class="plot-img-wrapper">
+                        <img src="/static/plots/sleep_vs_stress.png" alt="Sleep vs Stress" class="plot-img" onerror="this.src='https://via.placeholder.com/600x400?text=Plot+Generating...'">
+                    </div>
+                    <div class="plot-info">
+                        <h4><i class="fa-solid fa-diagram-project"></i> Sleep vs. Stress Interaction</h4>
+                        <p>Multi-variable scatter plot color-coded by predicted mental wellness score.</p>
+                    </div>
+                </div>
+
+                <div class="plot-card" onclick="openModal('/static/plots/score_distribution.png', 'Score Distribution & Wellness Tiers')">
+                    <div class="plot-img-wrapper">
+                        <img src="/static/plots/score_distribution.png" alt="Score Distribution" class="plot-img" onerror="this.src='https://via.placeholder.com/600x400?text=Plot+Generating...'">
+                    </div>
+                    <div class="plot-info">
+                        <h4><i class="fa-solid fa-chart-column"></i> Wellness Tier Distribution</h4>
+                        <p>Population density histogram segmented across Critical, Moderate, and Thriving bands.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REST API Developer Card -->
+        <section class="api-section">
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div>
+                        <h4><i class="fa-solid fa-terminal"></i> Developer REST API Integration</h4>
+                        <p>Easily query the prediction pipeline via JSON HTTP POST request.</p>
+                    </div>
+                    <a href="/docs" target="_blank" class="api-btn">Interactive OpenAPI Docs <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+                <div class="code-snippet-box">
+                    <pre><code><span class="code-keyword">POST</span> /api/predict
+<span class="code-header">Content-Type:</span> application/json
+
+{
+  <span class="code-key">"age"</span>: <span class="code-num">28</span>,
+  <span class="code-key">"gender"</span>: <span class="code-str">"Female"</span>,
+  <span class="code-key">"sleep_hours"</span>: <span class="code-num">7.5</span>,
+  <span class="code-key">"work_study_hours"</span>: <span class="code-num">8.0</span>,
+  <span class="code-key">"physical_activity_hr_wk"</span>: <span class="code-num">3.5</span>,
+  <span class="code-key">"screen_time_hr_day"</span>: <span class="code-num">4.0</span>,
+  <span class="code-key">"social_interaction_rating"</span>: <span class="code-num">4</span>,
+  <span class="code-key">"work_life_balance_rating"</span>: <span class="code-num">7</span>,
+  <span class="code-key">"stress_level"</span>: <span class="code-num">4</span>,
+  <span class="code-key">"mindfulness_min_day"</span>: <span class="code-num">15</span>,
+  <span class="code-key">"caffeine_intake_cups"</span>: <span class="code-num">2</span>,
+  <span class="code-key">"diet_quality_score"</span>: <span class="code-num">4</span>,
+  <span class="code-key">"support_system_available"</span>: <span class="code-str">"Yes"</span>
+}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Enlarged Plots -->
+    <div id="plot-modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title" class="modal-title">Plot Title</h3>
+            <img id="modal-img" src="" alt="Enlarged Plot" class="modal-image">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with <i class="fa-solid fa-heart" style="color: #EF4444;"></i> using Python, NumPy, Pandas, Scikit-Learn, Matplotlib, and FastAPI.</p>
+        <p class="disclaimer">Note: This application is an educational Machine Learning model and should not be used as a substitute for professional medical or psychiatric diagnosis.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
