@@ -79,8 +79,8 @@ This single command will:
 4. Launch the FastAPI server at `http://127.0.0.1:8000`.
 
 ### 2. Access the Application
-- **Interactive Web Dashboard**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- **FastAPI OpenAPI Swagger Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **Interactive Web Dashboard**: [[http://127.0.0.1:8000](http://127.0.0.1:8000)](http://127.0.0.1:8050)
+- **FastAPI OpenAPI Swagger Docs**: [[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)](http://127.0.0.1:8050/docs)
 
 ---
 
